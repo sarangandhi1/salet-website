@@ -13,6 +13,31 @@ export const APP = 'https://salet.uk';
 export const SAMPLE_INTEL = `${APP}/sample/intelligence`;
 export const SAMPLE_LEGAL = `${APP}/sample/legal-pack`;
 
+// The full sample of each product, keyed by product key or pricing card id:
+// the real product run on a real or example property, so a buyer sees
+// exactly what they get before paying. Shown on every tile and card.
+const PRO_SAMPLE_LEADS = 'https://pro.salet.uk/sample-leads';
+export const FULL_SAMPLE: Record<string, { href: string; label: string }> = {
+  basic: { href: SAMPLE_INTEL, label: 'See a full sample report' },
+  intelligence: { href: SAMPLE_INTEL, label: 'See a full sample report' },
+  five: { href: SAMPLE_INTEL, label: 'See a full sample report' },
+  legal: { href: SAMPLE_LEGAL, label: 'See a full sample review' },
+  bundle: { href: SAMPLE_LEGAL, label: 'See a full sample review' },
+  decision: { href: `${APP}/sample/decision-pack`, label: 'See a full sample Decision Pack' },
+  'compare-homes': { href: `${APP}/sample/compare-homes`, label: 'See a finished comparison' },
+  shortlist: { href: `${APP}/sample/home-search`, label: 'See a full sample shortlist' },
+  'deal-analyser': { href: `${APP}/sample/deal-analyser`, label: 'See a full sample Deal Analyser' },
+  hmo: { href: `${APP}/sample/hmo-viability`, label: 'See a full sample HMO report' },
+  'auction-lot': { href: `${APP}/sample/auction-lot`, label: 'See a full sample Auction Lot Report' },
+  'investor-pass': { href: `${APP}/sample/deal-analyser`, label: 'See a full sample Deal Analyser' },
+  'photo-refurb': { href: `${APP}/sample/photo-refurb`, label: 'See a full sample estimate' },
+  'pack-builder': { href: `${APP}/sample/investor-pack.pdf`, label: 'See a full sample pack (PDF)' },
+  'sourcer-pass': { href: `${APP}/sample/investor-pack.pdf`, label: 'See a full sample pack (PDF)' },
+  'valuation-evidence': { href: `${APP}/sample/valuation-evidence`, label: 'See a full sample evidence pack' },
+  offmarket: { href: PRO_SAMPLE_LEADS, label: 'See a sample lead sheet' },
+  'seller-leads': { href: PRO_SAMPLE_LEADS, label: 'See a sample lead sheet' },
+};
+
 export interface Feature {
   img: string;
   title: string;

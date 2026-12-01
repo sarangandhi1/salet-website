@@ -1,5 +1,5 @@
 ---
-import type { Product } from '../data/reports';
+import { FULL_SAMPLE, type Product } from '../data/reports';
 import ArtHero from './ArtHero.astro';
 import CardPay from './CardPay.astro';
 import { DETAILS, GUARANTEE, risesTo } from '../data/details';
@@ -19,6 +19,7 @@ const gets = det?.deliverables ?? p.points;
 const paid = p.price.startsWith('£') && p.price !== '£0';
 const flag = p.popular ? 'Top pick' : p.badge;
 const sample = det?.img ?? p.img;
+const full = FULL_SAMPLE[p.key];
 ---
 <article class:list={['rp-tile', { 'is-popular': p.popular }]} id={p.key}>
   <a class="rp-tile-vis" href={page ?? (p.href || undefined)} tabindex="-1" aria-hidden="true">
@@ -54,6 +55,7 @@ const sample = det?.img ?? p.img;
     {paid && !p.notify && <p class="pc-guarantee">{GUARANTEE}</p>}
     {paid && !p.notify && !p.href.startsWith('/') && <CardPay align="start" />}
     {page && <a class="rp-more" href={page}>What is inside</a>}
+    {full && <a class="rp-more" href={full.href}>{full.label}</a>}
     {
       sample && (
         <details class="pc-peek">

@@ -239,6 +239,7 @@
   .reports-page .pc-notify { display: grid; gap: 0.5rem; }
   .reports-page .pc-notify input[type="email"] { border: 1px solid var(--rp-line); background: var(--rp-paper); padding: 0.75rem 0.9rem; font-size: 1rem; }
   .reports-page .pc-risk { font-size: 0.8rem; color: var(--rp-slate); text-align: center; margin: 0.6rem 0 0; line-height: 1.4; }
+  .reports-page .pc-sample { display: block; text-align: center; margin: 0.5rem 0 0; font-size: 0.85rem; font-weight: 600; color: var(--navy-600); text-decoration: underline; text-underline-offset: 3px; }
   .reports-page .pc-peek { margin-top: 1rem; border-top: 1px solid var(--rp-line); padding-top: 0.75rem; }
   .reports-page .pc-peek summary { cursor: pointer; font-size: 0.85rem; color: var(--navy-600); font-weight: 600; list-style: none; text-align: center; }
   .reports-page .pc-peek summary::-webkit-details-marker { display: none; }

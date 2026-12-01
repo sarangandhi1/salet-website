@@ -2,6 +2,7 @@
 import ArtHero from './ArtHero.astro';
 import CardPay from './CardPay.astro';
 import { DETAILS, GUARANTEE, risesTo } from '../data/details';
+import { FULL_SAMPLE } from '../data/reports';
 
 // One pricing card: the product's artwork with its badges, outcome name,
 // promise, big price with its unit (and the date a launch price rises), what
@@ -41,6 +42,7 @@ const gets = det?.deliverables ?? c.ticks;
 const paid = c.price.startsWith('£') && c.price !== '£0';
 const per = [c.perUnit, c.rises ? risesTo(c.rises) : ''].filter(Boolean).join(' \u00b7 ') || '\u00a0';
 const sample = det?.img ?? c.img;
+const full = FULL_SAMPLE[c.id];
 ---
 <article class:list={['pc', { 'is-flag': c.flag }]} data-card={c.id}>
   <ArtHero productKey={c.id} alt="" flag={c.flag} launch={!!c.rises} />
@@ -73,6 +75,7 @@ const sample = det?.img ?? c.img;
       )
     }
     <p class="pc-risk">{c.risk}</p>
+    {full && <a class="pc-sample" href={full.href}>{full.label}</a>}
     {paid && <p class="pc-guarantee">{GUARANTEE}</p>}
     {paid && !c.notify && <CardPay />}
   </div>
