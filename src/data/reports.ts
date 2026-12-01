@@ -35,6 +35,10 @@ export const FULL_SAMPLE: Record<string, { href: string; label: string }> = {
   'sourcer-pass': { href: `${APP}/sample/investor-pack.pdf`, label: 'See a full sample pack (PDF)' },
   'valuation-evidence': { href: `${APP}/sample/valuation-evidence`, label: 'See a full sample evidence pack' },
   offmarket: { href: PRO_SAMPLE_LEADS, label: 'See a sample lead sheet' },
+  'letter-kit': { href: `${APP}/sample/letter-kit`, label: 'See the full sample kit' },
+  'demand-board': { href: `${APP}/sample/demand-board`, label: 'See a sample board' },
+  'market-brief': { href: `${APP}/sample/area-brief.pdf`, label: 'See a full sample brief (PDF)' },
+  'data-licence': { href: `${APP}/sample/area-data`, label: 'See the sample data' },
   'seller-leads': { href: PRO_SAMPLE_LEADS, label: 'See a sample lead sheet' },
 };
 
