@@ -23,6 +23,10 @@ User-agent: OAI-SearchBot
 Allow: /
 Disallow: /guide/read
 
+User-agent: OAI-AdsBot
+Allow: /
+Disallow: /guide/read
+
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /guide/read
