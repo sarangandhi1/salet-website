@@ -6,9 +6,8 @@
 // Wording rule: talk like a property professional to a client. No system or
 // software words ("engine", "generated", "output", "signals", "feed").
 
-// Shown on every paid card and tile. PackForge has agreed to honour it; its
-// published refund terms must say the same before this goes live.
-export const GUARANTEE = 'Not useful? Full refund, no questions.';
+// Shown on every paid card and tile. No refund promise here (his decision, 2 Dec 2026).
+export const GUARANTEE = 'Every figure dated and sourced.';
 
 // Launch pricing, in the lawful form: no struck "was" price (these products
 // never sold higher), just the launch price and the date it rises. PackForge

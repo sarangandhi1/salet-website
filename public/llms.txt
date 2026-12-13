@@ -1,6 +1,6 @@
 # Salet
 
-> Salet (Salet Ltd, Companies House number 16662600, London) sells property reports to home buyers and investors in England. Type any address in England and get the Basic report (£9) or the full report (£19): what every home nearby really sold for, the stamp duty you will pay, local rents, flood risk, crime, planning and schools. Every paid report carries a 30-day full refund, no questions. Salet also works as a buyer-only buying agent.
+> Salet (Salet Ltd, Companies House number 16662600, London) sells property reports to home buyers and investors in England. Type any address in England and get the Basic report (£9) or the full report (£19): what every home nearby really sold for, the stamp duty you will pay, local rents, flood risk, crime, planning and schools. Salet also works as a buyer-only buying agent.
 
 ## Products and prices
 
@@ -10,7 +10,7 @@
 - Legal Pack Review, £29: upload an auction or sale legal pack and get every hidden cost, missing search and onerous clause, with the document and page it is on.
 - Auction bundle, £39: one Buyer Intelligence Report and one Legal Pack Review.
 - 5 report pack, £79: five Buyer Intelligence Reports for a shortlist, £15.80 a report, used within 12 months.
-- Refunds: not useful? Full refund within 30 days of paying, no reason needed.
+- Refunds: only if a report fails to run, comes back with no data, or gets a fact about the property wrong that cannot be corrected within two working days. Ask within 30 days of paying.
 - One payment by card. No subscription.
 
 ## Who it is for

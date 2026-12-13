@@ -32,7 +32,7 @@ const faqs = [
   },
   {
     q: 'Can I get a refund?',
-    a: 'Yes. Not useful? Full refund, no questions: ask within 30 days of paying and we refund the full amount, with no reason needed. A credit you have not used can also be cancelled within 14 days, and a report that fails to run or comes back with no data is refunded in full.',
+    a: 'A report that fails to run, comes back with no data, or gets a fact about the property wrong that we cannot correct within two working days is refunded in full: tell us within 30 days of paying. A credit you have not used can be cancelled within 14 days.',
     link: { href: 'https://salet.uk/terms#refunds', label: 'Read the refund terms' },
   },
   {
@@ -50,7 +50,7 @@ const faqs = [
   title="Is this house overpriced? House price check, £19 | Salet"
   description="Check any house in England before you offer: sold prices on the street, stamp duty, rent, flood, crime and schools. Basic report £9, full report £19."
   schema={[
-    productSchema(bySlug('buyer-intelligence'), 'https://salet.uk/check/', 'What every home nearby really sold for, your stamp duty, rent, flood risk, crime, planning and schools for one address in England. Full report £19, 30-day full refund.'),
+    productSchema(bySlug('buyer-intelligence'), 'https://salet.uk/check/', 'What every home nearby really sold for, your stamp duty, rent, flood risk, crime, planning and schools for one address in England. Full report £19.'),
     faqSchema([{ q: OFFER_EXPLAINER.heading, a: OFFER_EXPLAINER.answer }, ...OFFER_EXPLAINER.faqs, ...faqs]),
   ]}
 >
@@ -73,7 +73,7 @@ const faqs = [
         </p>
       </div>
       <p class="mt-4 text-sm text-ivory/80">
-        <strong class="font-medium text-ivory">Or the Basic report for £9.</strong> Not useful? Full refund within 30 days, no questions.
+        <strong class="font-medium text-ivory">Or the Basic report for £9.</strong>
       </p>
       <CardPay tone="dark" align="start" />
       <p class="mt-5 text-sm">
@@ -116,7 +116,7 @@ const faqs = [
           Every home in England. You see everything the agent already knows.
         </p>
         <p class="mt-8 border-l-2 border-green-2 pl-4 text-sm font-medium leading-relaxed text-ink">
-          Not useful? Full refund, no questions.
+          Every figure dated and sourced.
         </p>
       </div>
 
@@ -193,7 +193,7 @@ const faqs = [
       >
         Check a property
       </a>
-      <p class="mt-4 text-sm text-ivory/75">Basic £9 or full {PRICE}. Full refund within 30 days if not useful.</p>
+      <p class="mt-4 text-sm text-ivory/75">Basic £9 or full {PRICE}.</p>
       <CardPay tone="dark" />
     </div>
   </section>

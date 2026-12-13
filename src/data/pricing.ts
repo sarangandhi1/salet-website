@@ -7,8 +7,8 @@
 import type { Tab } from '../components/PricingBoard.astro';
 import { APP, SAMPLE_INTEL, SAMPLE_LEGAL } from './reports';
 
-const RISK = 'Basic £9 or full £19. Full refund within 30 days if not useful.';
-const REFUND_30 = 'Paid before it runs. Full refund within 30 days if not useful.';
+const RISK = 'Basic £9 or full £19.';
+const REFUND_30 = 'Paid before it runs.';
 const ONE_PAYMENT = 'One payment by card. No subscription, no auto renew.';
 
 const basic = {
@@ -182,7 +182,7 @@ export const SALET_FAQS = [
   { q: 'Is this a subscription?', a: 'No. Every report is one payment by card. Nothing renews.' },
   { q: 'How fast is it?', a: 'Minutes. Pay, and the report usually lands in a minute or two, on screen, as a PDF and by email.' },
   { q: 'What if there is no data for my address?', a: 'Where a source has nothing, the report says so. If a report fails to run, or comes back with no data, we refund it in full.' },
-  { q: 'Can I get a refund?', a: `Yes. Not useful? Full refund, no questions: ask within 30 days of paying and we refund the full amount, with no reason needed. A credit you have not used can also be cancelled within 14 days, and a report that fails to run or comes back with no data is refunded in full. <a href="${APP}/terms#refunds">Refund terms</a>.` },
+  { q: 'Can I get a refund?', a: `A report that fails to run, comes back with no data, or gets a fact about the property wrong that we cannot correct within two working days is refunded in full: tell us within 30 days of paying. A credit you have not used can be cancelled within 14 days. <a href="${APP}/terms#refunds">Refund terms</a>.` },
 ];
 
 export const SALET_PROOF = [

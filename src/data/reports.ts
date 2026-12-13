@@ -319,7 +319,7 @@ export interface Audience {
 }
 
 const REFUND =
-  'Yes. Not useful? Full refund, no questions: ask within 30 days of paying and we refund the full amount, with no reason needed. A credit you have not used can also be cancelled within 14 days, and a report that fails to run or comes back with no data is refunded in full.';
+  'A report that fails to run, comes back with no data, or gets a fact about the property wrong that we cannot correct within two working days is refunded in full: tell us within 30 days of paying. A credit you have not used can be cancelled within 14 days.';
 
 export const AUDIENCES: Audience[] = [
   {

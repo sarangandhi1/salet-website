@@ -45,15 +45,11 @@ export function productSchema(p: Product, url?: string, description?: string) {
         transitTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 0, unitCode: 'DAY' },
       },
     },
-    // The 30-day refund: asked for by email, nothing to send back, no fee.
+    // Digital report, supplied at once: no returns. Refunds only as the terms set out.
     hasMerchantReturnPolicy: {
       '@type': 'MerchantReturnPolicy',
       applicableCountry: 'GB',
-      returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-      merchantReturnDays: 30,
-      returnMethod: 'https://schema.org/ReturnByMail',
-      returnFees: 'https://schema.org/FreeReturn',
-      refundType: 'https://schema.org/FullRefund',
+      returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
     },
   };
   offer.priceValidUntil = p.rises ? RISE_DATE_ISO : STANDING_PRICE_UNTIL_ISO;
