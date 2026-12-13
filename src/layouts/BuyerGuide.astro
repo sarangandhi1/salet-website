@@ -1,0 +1,115 @@
+---
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+import StartBox from '../components/StartBox.astro';
+import { ORG_ID, breadcrumbSchema, faqSchema } from '../lib/schema';
+
+// Buyer guides: the questions home buyers type into Google and ChatGPT before
+// they offer ("how much should I offer", "is this house overpriced"). Each
+// page answers the question in full, then puts the address box in front of
+// the reader. The questions at the foot are printed on the page and carried
+// in the FAQ data, from the same list, so the two never drift apart.
+interface Props {
+  title: string;
+  description: string;
+  heroTitle: string;
+  lede: string;
+  /** ISO dates, e.g. 2026-12-13. */
+  published: string;
+  updated?: string;
+  readingTime?: string;
+  faqs: { q: string; a: string }[];
+  related?: { href: string; label: string }[];
+}
+const { title, description, heroTitle, lede, published, updated, readingTime, faqs, related = [] } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const shown = new Date(`${updated ?? published}T12:00:00Z`).toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: heroTitle,
+  description,
+  datePublished: published,
+  dateModified: updated ?? published,
+  mainEntityOfPage: url.href,
+  image: 'https://salet.uk/og/salet-og.png',
+  author: { '@type': 'Person', '@id': 'https://salet.uk/about#saran-gandhi', name: 'Saran Gandhi', url: 'https://salet.uk/about' },
+  publisher: { '@id': ORG_ID },
+};
+---
+<Base
+  title={title}
+  description={description}
+  schema={[
+    article,
+    faqSchema(faqs),
+    breadcrumbSchema([{ label: 'Home', href: '/' }, { label: 'Insights', href: '/insights/' }, { label: heroTitle }], url),
+  ]}
+>
+  <PageHero eyebrow="Buyer guide" title={heroTitle} lede={lede} compact>
+    <p class="reveal reveal-d3 mt-6 text-xs uppercase tracking-[0.2em] text-mist">
+      By Saran Gandhi, Salet · {shown}{readingTime && ` · ${readingTime}`}
+    </p>
+  </PageHero>
+
+  <article class="mx-auto max-w-3xl px-6 py-14 lg:px-8 lg:py-20">
+    <div class="prose-salet">
+      <slot />
+    </div>
+
+    <section class="mt-14 bg-ink px-6 py-9 text-ivory sm:px-9" aria-label="Check a home">
+      <h2 class="font-display text-2xl font-medium leading-tight sm:text-3xl">Check the home you are looking at</h2>
+      <p class="mt-3 max-w-xl text-[0.95rem] leading-relaxed text-ivory/85">
+        Type the address. See what every home nearby really sold for, the price range those sales support, and your
+        stamp duty. On screen and as a PDF, in minutes.
+      </p>
+      <StartBox button="Check this home" />
+      <p class="mt-4 text-sm text-ivory/75">
+        <a class="underline underline-offset-4" href="https://salet.uk/sample/intelligence">See a real report first</a>
+      </p>
+    </section>
+
+    <section class="mt-14" aria-label="Questions">
+      <h2 class="font-display text-2xl font-medium leading-tight text-ink sm:text-3xl">Questions buyers ask</h2>
+      <div class="mt-6 divide-y divide-line border-y border-line">
+        {
+          faqs.map((f) => (
+            <div class="py-6">
+              <h3 class="text-lg font-semibold text-ink">{f.q}</h3>
+              <p class="mt-2 leading-relaxed text-stone" set:html={f.a} />
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    {
+      related.length > 0 && (
+        <section class="mt-12" aria-label="Read next">
+          <p class="text-xs uppercase tracking-[0.24em] text-green-2">Read next</p>
+          <ul class="mt-4 space-y-3">
+            {related.map((r) => (
+              <li>
+                <a class="text-green-2 underline underline-offset-4" href={r.href}>{r.label}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    <div class="rule mt-14"></div>
+    <p class="mt-8 text-sm leading-relaxed text-stone">
+      General information for buyers in England, not financial, tax or legal advice. Salet reports are estimates from
+      public records. They are not RICS valuations, surveys or legal advice.
+    </p>
+    <div class="mt-8">
+      <a href="/insights" class="text-sm text-green-2 underline underline-offset-4">&larr; All insights</a>
+    </div>
+  </article>
+</Base>

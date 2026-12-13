@@ -1,0 +1,113 @@
+---
+import BuyerGuide from '../../layouts/BuyerGuide.astro';
+
+const faqs = [
+  {
+    q: 'How do I know if a house is overpriced?',
+    a: 'Compare the asking price with what similar homes nearby actually sold for, at the same floor area. If the asking price is well above the top of the range those sales support, the home is overpriced or the seller is testing the market.',
+  },
+  {
+    q: 'Is the asking price what a house is worth?',
+    a: 'No. The asking price is chosen by the seller and the agent. It can be set high to leave room to negotiate, or to win the instruction from the seller. What a house is worth is shown by what buyers have recently paid for similar homes.',
+  },
+  {
+    q: 'Can a house be fairly priced and still deserve a lower offer?',
+    a: 'Yes. A fair asking price assumes average condition. If the home needs work, has a short lease, or the seller needs a fast sale, an offer below a fair asking price can still be the right one.',
+  },
+  {
+    q: 'What do I do if the house I want is overpriced?',
+    a: 'Offer what the sold prices support and show the seller the evidence. If the seller will not move, wait: overpriced homes tend to be reduced. Set a walk-away price and keep to it.',
+  },
+  {
+    q: 'Do online valuations tell me if a house is overpriced?',
+    a: 'They are a rough guide. An automated estimate cannot see condition, extensions or the lease. Named, dated sold prices on the same street, compared at the same floor area, are stronger evidence and are what a lender’s valuer will look at.',
+  },
+];
+---
+<BuyerGuide
+  title="Is this house overpriced? 7 checks before you offer | Salet"
+  description="Seven checks that show whether a house in England is overpriced: sold prices on the street, price per square metre, its own last sale, time on the market, price cuts, works and the lender's view."
+  heroTitle="Is this house overpriced? 7 checks before you offer"
+  lede="An asking price is an opinion. These seven checks use public records to show what the home is really worth, and each one takes minutes."
+  published="2026-12-13"
+  readingTime="6 minute read"
+  faqs={faqs}
+  related={[
+    { href: '/insights/how-much-to-offer-on-a-house/', label: 'How much should I offer on a house?' },
+    { href: '/insights/what-to-check-before-you-offer/', label: 'What to check before you make an offer on a house' },
+    { href: '/check/', label: 'Check any house in England from £9' },
+  ]}
+>
+  <h2>Why asking prices are often too high</h2>
+  <p>
+    The agent is paid by the seller, and agents compete to win the seller's business. A higher suggested price
+    helps win it. Sellers also anchor on what they need for their next move, or on a neighbour's price from the
+    top of the market. None of that tells you what the home is worth today. These checks do.
+  </p>
+
+  <h2>1. What did similar homes on the street sell for?</h2>
+  <p>
+    HM Land Registry records the price paid for every home sold in England since 1995. Look at the same street
+    and postcode over the last one to two years, same type of home. If the best recent sale on the street was
+    £310,000 and this one is asking £350,000, the seller needs a reason, and "it is lovely" is not one.
+  </p>
+
+  <h2>2. What is the price per square metre?</h2>
+  <p>
+    Bedrooms mislead. A three-bed can be 75 square metres or 110. Take the floor area from the public energy
+    certificate register, divide each sold price by it, and compare. An asking price that looks reasonable by
+    bedroom count can turn out to be the dearest on the street for its size.
+  </p>
+
+  <h2>3. What did this home itself last sell for?</h2>
+  <p>
+    The same record shows when this home last changed hands and for how much. Compare that price with how local
+    prices have moved since, using the official UK House Price Index for the council area. If the area is up 12%
+    and the asking price is up 40%, ask what was done to the house. An extension or a full refurbishment can
+    explain it. Fresh paint cannot.
+  </p>
+
+  <h2>4. How long has it been for sale?</h2>
+  <p>
+    Well-priced homes attract offers in the first weeks. A home that has sat for months while others nearby have
+    sold is usually telling you the market has already judged the price. Ask the agent for the date it was first
+    listed, not the date of the latest listing.
+  </p>
+
+  <h2>5. Has the price been cut, or has a sale fallen through?</h2>
+  <p>
+    Price reductions show the direction the seller is moving. A sale that fell through is worth a question too:
+    if a survey or a mortgage valuation killed it, the last buyer found something you need to know.
+  </p>
+
+  <h2>6. What will it cost to put right?</h2>
+  <p>
+    Sold prices cover homes in ordinary condition. Take off the cost of anything this one needs: kitchen,
+    bathroom, windows, roof, wiring, damp. For a flat, add the lease. A short lease or a high service charge can
+    make a "cheap" flat expensive.
+  </p>
+
+  <h2>7. Would a lender agree with the price?</h2>
+  <p>
+    Your mortgage lender sends a valuer who looks at the same sold prices you can. If the valuer puts the home
+    below the price you agreed, the lender lends against the lower figure and you fund the gap. If the sold
+    evidence does not support the asking price, expect the valuer to say so.
+  </p>
+
+  <h2>What to do if it is overpriced</h2>
+  <ul>
+    <li><strong>Offer what the evidence supports.</strong> List the sales you are relying on, with dates and prices.</li>
+    <li><strong>Put it in writing.</strong> The agent must pass every offer to the seller.</li>
+    <li><strong>Set your walk-away price first.</strong> Decide it before you negotiate and do not move it.</li>
+    <li><strong>Be ready to wait.</strong> A seller who refuses a fair offer in week two often accepts it in week ten.</li>
+  </ul>
+
+  <h2>All seven checks in one place</h2>
+  <p>
+    You can run every check above from public records. Or type the address into Salet. The
+    <a href="/reports/buyer-intelligence/">£19 report</a> shows what every home nearby really sold for, sets the
+    sales against floor area and gives the price range they support, with the home's own last sale, stamp duty,
+    rent, flood risk, crime, planning and schools. The <a href="https://salet.uk/intelligence">Basic report (£9)</a>
+    is the public record on the address.
+  </p>
+</BuyerGuide>

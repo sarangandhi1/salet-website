@@ -1,0 +1,133 @@
+---
+import BuyerGuide from '../../layouts/BuyerGuide.astro';
+
+const faqs = [
+  {
+    q: 'What should I check before making an offer on a house?',
+    a: 'Nine things: what similar homes sold for, the home’s own sale history, its floor area and energy rating, the full cost including stamp duty, flood risk, planning nearby, crime, schools, and for a flat the lease. All nine are in public records for homes in England.',
+  },
+  {
+    q: 'Is a property report the same as a survey?',
+    a: 'No. A property report is a desk check of public records that you run before you offer, to decide what to pay. A survey is a physical inspection by a surveyor, done after your offer is accepted. You need both, in that order.',
+  },
+  {
+    q: 'Do I still need a solicitor’s searches?',
+    a: 'Yes. Your conveyancer orders the official searches and checks the title after the offer is accepted. A report before you offer helps you avoid paying legal and survey fees on a home you should have walked away from.',
+  },
+  {
+    q: 'Can I check a house before I have even viewed it?',
+    a: 'Yes. Everything here comes from public records, so all you need is the address. Many buyers check before booking a viewing and only view the homes that stand up.',
+  },
+  {
+    q: 'How long does a property report take?',
+    a: 'A Salet report is on screen in minutes and is sent to you as a PDF. Doing the same checks by hand across the separate public sources takes a few hours per home.',
+  },
+];
+---
+<BuyerGuide
+  title="What to check before you make an offer on a house | Salet"
+  description="Nine checks to run on any house in England before you offer: sold prices, sale history, floor area, total cost, flood, planning, crime, schools and the lease. Where to find each one."
+  heroTitle="What to check before you make an offer on a house"
+  lede="The survey and the solicitor come after your offer is accepted. By then you have named your price. These nine checks come first, and every one uses a public record you can look up from the address alone."
+  published="2026-12-13"
+  readingTime="7 minute read"
+  faqs={faqs}
+  related={[
+    { href: '/insights/how-much-to-offer-on-a-house/', label: 'How much should I offer on a house?' },
+    { href: '/insights/is-this-house-overpriced/', label: 'Is this house overpriced? 7 checks before you offer' },
+    { href: '/check/', label: 'Check any house in England from £9' },
+  ]}
+>
+  <h2>Why check before the offer, not after</h2>
+  <p>
+    Once your offer is accepted you start paying: a survey, a solicitor, a mortgage fee. If one of those finds a
+    problem, you have already spent the money and set the price. Checking first costs little, takes minutes, and
+    changes the one number that matters most: what you offer.
+  </p>
+
+  <h2>1. What similar homes sold for</h2>
+  <p>
+    <strong>Where:</strong> HM Land Registry price paid data, on GOV.UK.<br />
+    Every sale in England since 1995, with the date and the price. Look at the same street and postcode over the
+    last one to two years. This is the evidence your offer stands on.
+  </p>
+
+  <h2>2. This home's own sale history</h2>
+  <p>
+    <strong>Where:</strong> the same Land Registry record.<br />
+    When it last sold and for how much. A home bought eight months ago and back on the market for much more
+    deserves a question: what changed?
+  </p>
+
+  <h2>3. Floor area and energy rating</h2>
+  <p>
+    <strong>Where:</strong> the energy certificate register, on GOV.UK.<br />
+    The certificate gives the floor area in square metres, which lets you compare sold prices like for like. It
+    also gives the energy rating from A to G and what the home is built from. A low rating means higher bills and
+    work to budget for.
+  </p>
+
+  <h2>4. The full cost, not just the price</h2>
+  <p>
+    <strong>Where:</strong> the stamp duty calculator on GOV.UK, and quotes for the rest.<br />
+    Add stamp duty, solicitor's fees, the survey, the mortgage fee and any work the home needs. Stamp duty rises
+    in bands, and a second home pays more on every band, so run your own figure at the price you plan to offer.
+  </p>
+
+  <h2>5. Flood risk</h2>
+  <p>
+    <strong>Where:</strong> the long term flood risk service on GOV.UK.<br />
+    It shows the risk from rivers, the sea and surface water for the address. A home at higher risk can cost more
+    to insure, and some lenders ask questions. Better to know before you fall for the kitchen.
+  </p>
+
+  <h2>6. Planning nearby</h2>
+  <p>
+    <strong>Where:</strong> the local council's planning register.<br />
+    Look for applications on the home itself and on the land around it. An approved extension next door, or a
+    block of flats at the end of the garden, changes what you are buying. Check too whether work already done to
+    the house had permission.
+  </p>
+
+  <h2>7. Crime</h2>
+  <p>
+    <strong>Where:</strong> police.uk.<br />
+    Street-level crime figures by month and by type. Compare the street with the wider area rather than reading
+    one number on its own.
+  </p>
+
+  <h2>8. Schools</h2>
+  <p>
+    <strong>Where:</strong> Ofsted reports and the council's admissions pages.<br />
+    The nearest school is not always the one you would get a place at. Check the inspection reports and how
+    places were given out last year. Even without children, schools move resale prices.
+  </p>
+
+  <h2>9. For a flat: the lease</h2>
+  <p>
+    <strong>Where:</strong> ask the agent before you offer; the title register at HM Land Registry confirms it.<br />
+    Years left on the lease, the ground rent and the service charge. A lease under 80 years costs more to extend,
+    and many lenders are cautious about short leases. These figures belong in your offer, not in a surprise three
+    weeks later.
+  </p>
+
+  <h2>What these checks do not replace</h2>
+  <ul>
+    <li><strong>A survey.</strong> Records cannot see damp, cracks or a tired roof. A surveyor can.</li>
+    <li><strong>Your solicitor's searches.</strong> The official local, drainage and environmental searches, and the title.</li>
+    <li><strong>A mortgage valuation.</strong> The lender's own view of the price, for the lender's purposes.</li>
+  </ul>
+  <p>All three come after the offer. The nine checks above are how you get the offer right.</p>
+
+  <h2>All of it from one address</h2>
+  <p>
+    Each source above is free and public. Going through them one by one takes a few hours per home. A Salet
+    report does it in minutes for any address in England: the
+    <a href="/reports/buyer-intelligence/">full report (£19)</a> covers sold prices, the price range they support,
+    stamp duty, rent, flood risk, crime, planning and schools. The
+    <a href="https://salet.uk/intelligence">Basic report (£9)</a> is the public record on the address. Buying at
+    auction, or been sent a legal pack? The <a href="/reports/legal-pack/">Legal Pack Review (£29)</a> reads it
+    and lists every finding with its page. Choosing between homes?
+    <a href="/reports/">Compare Homes (£28)</a> puts up to five side by side.
+  </p>
+</BuyerGuide>

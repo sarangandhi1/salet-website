@@ -1,0 +1,171 @@
+---
+import BuyerGuide from '../../layouts/BuyerGuide.astro';
+import { OFFER_EXPLAINER } from '../../lib/schema';
+
+const stampDuty = OFFER_EXPLAINER.faqs.find((f) => f.q.startsWith('How much stamp duty'))!;
+
+const faqs = [
+  {
+    q: 'How much below the asking price should I offer?',
+    a: 'There is no percentage that works everywhere. Work out the price range that recent sold prices support for a home of that size, then open near the bottom of that range. If the asking price is already inside the range, a small reduction is realistic. If it sits well above, the gap can be much larger, and the sold prices are your reason.',
+  },
+  {
+    q: 'Is it rude to offer 10% below the asking price?',
+    a: 'No. An asking price is the seller’s opening position, and an offer is yours. What matters is whether you can explain the number. An offer that names the sales it is based on is taken seriously even when it is low.',
+  },
+  {
+    q: 'Does the estate agent have to pass on my offer?',
+    a: 'Yes. In England an estate agent must pass every offer to the seller promptly and in writing, unless the seller has told the agent in writing not to pass on certain offers. The agent works for the seller, not for you.',
+  },
+  {
+    q: 'Is my offer legally binding?',
+    a: 'Not in England. An offer, and the seller’s acceptance of it, is “subject to contract”. Neither side is bound until contracts are exchanged, which is why the survey and the legal work come after the offer.',
+  },
+  {
+    q: 'What if the mortgage lender values the house below my offer?',
+    a: 'The lender lends against its own valuation, not your offer. If the valuation comes in lower, you either find the difference in cash, renegotiate with the seller, or walk away. Checking sold prices before you offer is how you avoid finding this out late.',
+  },
+  stampDuty,
+];
+---
+<BuyerGuide
+  title="How much should I offer on a house? The sold-price method | Salet"
+  description="How much to offer on a house in England: find what similar homes really sold for, compare them at the same size, then set an opening offer and a walk-away price. With a worked example."
+  heroTitle="How much should I offer on a house?"
+  lede="Start from what similar homes nearby really sold for, not from the asking price. Compare them at the same size, adjust for condition, and you have a price range you can defend. Open near the bottom of it. Never go above the top."
+  published="2026-12-13"
+  readingTime="8 minute read"
+  faqs={faqs}
+  related={[
+    { href: '/insights/is-this-house-overpriced/', label: 'Is this house overpriced? 7 checks before you offer' },
+    { href: '/insights/what-to-check-before-you-offer/', label: 'What to check before you make an offer on a house' },
+    { href: '/check/', label: 'Check any house in England from £9' },
+  ]}
+>
+  <h2>The short answer</h2>
+  <p>
+    The asking price is the seller's opinion. Sold prices are facts. A good offer is built from the facts, and it
+    comes down to three numbers you set <strong>before</strong> you pick up the phone:
+  </p>
+  <ul>
+    <li><strong>What it is worth:</strong> the price range that recent sales of similar homes support.</li>
+    <li><strong>Your opening offer:</strong> near the bottom of that range, with the sales named.</li>
+    <li><strong>Your walk-away price:</strong> the top of that range, or your budget, whichever is lower.</li>
+  </ul>
+  <p>
+    Here is how to get to those three numbers in five steps, using records anyone in England can look up.
+  </p>
+
+  <h2>Step 1: find what homes like it actually sold for</h2>
+  <p>
+    HM Land Registry records the price paid for every home sold in England since 1995. Look up the same street
+    first, then the rest of the postcode, and keep the sales from the last one to two years. Same type of home
+    only: a terrace against terraces, a flat against flats in the same kind of building.
+  </p>
+  <p>
+    Two things to know. A sale can take a few months to appear in the record, so the newest sales on the street may
+    be missing. And asking prices of homes still for sale are <strong>not</strong> evidence. They show what other
+    sellers hope for, not what buyers paid.
+  </p>
+
+  <h2>Step 2: compare them at the same size</h2>
+  <p>
+    Two "three-bed semis" on one street can differ by a third in floor area. Counting bedrooms hides that.
+    Price per square metre shows it.
+  </p>
+  <p>
+    The floor area of most homes is on the energy certificate register, which is public. Divide each sold price by
+    its floor area and you have a price per square metre for every sale. Multiply the low and high figures by the
+    floor area of the home you want. That is the range the evidence supports.
+  </p>
+
+  <h2>Step 3: adjust for condition and tenure</h2>
+  <p>
+    Sold prices include homes in every condition. If the one you want needs a kitchen, a bathroom, a roof or a
+    rewire, price the work and take it off. If it has just been refurbished to a high standard, it can sit at the
+    top of the range.
+  </p>
+  <p>
+    For a flat, check the lease before anything else. A short lease, a rising ground rent or a heavy service
+    charge all take money off the value, and many lenders are cautious about short leases.
+  </p>
+
+  <h2>Step 4: read the seller's position</h2>
+  <p>
+    The same house is worth a different offer depending on who is selling it and how long they have waited. Ask
+    the agent, and check the listing history:
+  </p>
+  <ul>
+    <li>How long has it been on the market?</li>
+    <li>Has the price been cut, and how many times?</li>
+    <li>Has a sale already fallen through? Why?</li>
+    <li>Has the seller found somewhere to buy, or is the home empty?</li>
+    <li>Are there other offers on the table right now?</li>
+  </ul>
+  <p>
+    A home that has sat for months with two price cuts is a different negotiation from one that went on last
+    Friday with ten viewings booked.
+  </p>
+
+  <h2>Step 5: set your three numbers</h2>
+  <p>A worked example, with round figures for illustration:</p>
+  <ul>
+    <li>The asking price is <strong>£350,000</strong>. The home is 90 square metres.</li>
+    <li>
+      Five similar homes on the street and postcode sold in the last 18 months for between £3,300 and £3,600 per
+      square metre.
+    </li>
+    <li>
+      90 × £3,300 = £297,000. 90 × £3,600 = £324,000. <strong>The sales support £297,000 to £324,000.</strong>
+    </li>
+    <li>The asking price is about 8% above the top of that range.</li>
+  </ul>
+  <p>
+    So the opening offer goes in at around <strong>£300,000</strong>, with the five sales listed. The walk-away
+    price is <strong>£324,000</strong>. Anything above that and you are paying more than any buyer on that street
+    has paid for the same space, and your lender's valuer will be looking at the same sales.
+  </p>
+
+  <h2>What "offers over", "guide price" and "OIRO" really mean</h2>
+  <p>
+    They are the seller's wording, not rules. "Offers over £300,000" does not stop you offering £290,000, and the
+    agent still has to pass it on. "Guide price" and "offers in the region of" tell you the seller expects to
+    negotiate. In every case the method is the same: the sold prices set your number, not the label on the
+    listing.
+  </p>
+
+  <h2>When to offer the asking price, or more</h2>
+  <p>
+    Sometimes the asking price is fair. If it sits inside the range the sales support, and other buyers are
+    bidding, offering at or near it can be the right call. What does not change is the walk-away price. Set it from
+    the evidence, before the bidding starts, and keep to it. Remember the lender: if you agree a price above what
+    the sales support, the mortgage valuation can come in lower and the gap is yours to fund in cash.
+  </p>
+
+  <h2>How to put the offer</h2>
+  <ul>
+    <li><strong>Put it in writing.</strong> Phone the agent if you like, then confirm by email the same day.</li>
+    <li>
+      <strong>Name your evidence.</strong> List the sales, with dates and prices. It turns "a cheeky offer" into a
+      position the seller has to answer.
+    </li>
+    <li>
+      <strong>Show you can move.</strong> Mortgage agreed in principle, deposit ready, solicitor chosen, nothing to
+      sell. A seller will often take a lower offer from a buyer who can complete.
+    </li>
+    <li><strong>Say "subject to contract and survey".</strong> In England it is, and it keeps your options open.</li>
+  </ul>
+
+  <h2>Count the whole cost, not just the price</h2>
+  <p>
+    The offer is one number. What the home costs you is that number plus stamp duty, the works and the fees. A
+    £10,000 difference in the offer can matter less than a roof, and stamp duty jumps as the price crosses each
+    band.
+  </p>
+  <p>
+    You can do every step above yourself from public records. Or type the address into Salet: the
+    <a href="/reports/buyer-intelligence/">£19 report</a> lists every comparable sale, sets them against floor area
+    and gives you the price range they support. The <a href="/reports/decision-pack/">Decision Pack (£69)</a> goes
+    further and costs five likely prices to the pound, each with stamp duty, a works budget and fees.
+  </p>
+</BuyerGuide>
