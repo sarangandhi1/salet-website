@@ -1,6 +1,6 @@
 # Salet website
 
-The public site for Salet (salet.uk): a buyer-only property concierge for NRIs and overseas buyers of UK property.
+The public site for Salet (salet.uk): a property concierge for NRIs and overseas buyers of UK property.
 
 Strategy, offer and brand rules live in the Company OS repo at `domains/property/salet/`. Public copy must follow `brand.md` there (plain British English, no em or en dashes, no exclamation marks) and the four compliance guardrails (no deal marketing, no investment selling, no counterparty names, no financial advice claims).
 

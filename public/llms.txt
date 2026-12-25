@@ -1,6 +1,6 @@
 # Salet
 
-> Salet (Salet Ltd, Companies House number 16662600, London) sells property reports to home buyers and investors in England. Type any address in England and get the Basic report (£9) or the full report (£19): what every home nearby really sold for, the stamp duty you will pay, local rents, flood risk, crime, planning and schools. Salet also works as a buyer-only buying agent.
+> Salet (Salet Ltd, Companies House number 16662600, London) sells property reports to home buyers and investors in England. Type any address in England and get the Basic report (£9) or the full report (£19): what every home nearby really sold for, the stamp duty you will pay, local rents, flood risk, crime, planning and schools. Salet also works as a buying agent for buyers.
 
 ## Products and prices
 
@@ -17,7 +17,7 @@
 
 - Home buyers in England about to make an offer who want to know if the house is overpriced, what similar homes sold for, and what stamp duty they will pay.
 - Property investors checking sold prices, rents, yield, HMO rules and auction legal packs before they buy.
-- Buyers who want someone to search, negotiate and manage the purchase for them (buyer-only buying agent service).
+- Buyers who want someone to search, negotiate and manage the purchase for them (buying agent service).
 
 ## What the reports are not
 
@@ -44,7 +44,7 @@
 
 ## Buying agent service
 
-- [Services](https://salet.uk/services/): buyer-only search, analysis, negotiation and purchase management.
+- [Services](https://salet.uk/services/): search, analysis, negotiation and purchase management for buyers.
 - [How we work](https://salet.uk/how-we-work/)
 - [About Salet](https://salet.uk/about/)
 - [Contact](https://salet.uk/contact/): saran@salet.uk
