@@ -44,7 +44,7 @@
 
 ## Buying agent service
 
-- [Services](https://salet.uk/services/): search for buyers, analysis, negotiation and purchase management.
+- [Services](https://salet.uk/services/): search, analysis, negotiation and purchase management for buyers.
 - [How we work](https://salet.uk/how-we-work/)
 - [About Salet](https://salet.uk/about/)
 - [Contact](https://salet.uk/contact/): saran@salet.uk
