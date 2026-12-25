@@ -174,7 +174,7 @@ export const SALET_COMPARE = [
   { name: '5 report pack', price: '£79', what: 'Five Buyer Intelligence Reports, used within 12 months.', href: '/reports/five-pack' },
   { name: 'Compare Homes', price: '£28', what: 'Up to five homes side by side, the best buy named first, with questions for the agent.' },
   { name: 'Home Search Shortlist', price: '£149', what: 'Homes that fit your brief, each checked.' },
-  { name: 'Buying agent', price: 'Agreed upfront', what: 'Search, negotiation and the whole purchase, acting only for you.', href: '/services' },
+  { name: 'Buying agent', price: 'Agreed upfront', what: 'Search, negotiation and the whole purchase, acting for you.', href: '/services' },
 ];
 
 export const SALET_FAQS = [
