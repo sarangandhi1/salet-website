@@ -21,6 +21,14 @@ const cases = [
   [hit('GET', u('/api/x'), 'https://chatgpt.com/', 'Mozilla/5.0'), 'none'],
   [hit('POST', u('/intelligence'), 'https://chatgpt.com/', 'Mozilla/5.0'), 'none'],
   [hit('GET', u('/'), 'not a url', 'Mozilla/5.0'), 'none'],
+  // Our own Meta ads: a person's browser is a visit, everything else a read.
+  [hit('GET', u('/for/home-buyers/?utm_source=meta&utm_campaign=leads_nov'), null, 'Mozilla/5.0 (iPhone)', { mode: 'navigate' }), 'visit metaads /for/home-buyers/'],
+  [hit('GET', u('/deal-analyser?utm_source=meta'), null, 'Mozilla/5.0 (iPhone)'), 'read metaads /deal-analyser'],
+  [hit('GET', u('/deal-analyser?utm_source=meta'), null, 'Mozilla/5.0 (iPhone)', { mode: 'navigate', purpose: 'prefetch' }), 'read metaads /deal-analyser'],
+  [hit('GET', u('/compare-homes?utm_source=meta'), null, 'facebookexternalhit/1.1', { mode: 'navigate' }), 'read metaads /compare-homes'],
+  [hit('GET', u('/'), 'https://www.meta.ai/', 'Mozilla/5.0', { mode: 'navigate' }), 'visit meta /'],
+  [hit('GET', u('/?utm_source=meta.ai'), null, 'Mozilla/5.0'), 'visit meta /'],
+  [hit('GET', u('/?utm_source=meta'), null, 'Mozilla/5.0', { adVisits: false }), 'visit meta /'],
 ];
 const wrong = cases.filter(([got, want]) => got !== want);
 console.log(wrong.length ? 'WRONG: ' + wrong.map(([g, w]) => `${g} (wanted ${w})`).join('; ') : 'ai visits ok');

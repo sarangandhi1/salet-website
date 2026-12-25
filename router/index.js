@@ -46,8 +46,19 @@ const AI_AGENTS = [
 ];
 const siteOf = (host) => (AI_SITES.find(([re]) => re.test(host)) || [])[1] || null;
 
+// Our own Meta ads carry utm_source=meta, which used to be read as meta.ai and
+// counted as visits from Meta's AI (25 Dec 2026: 677 such rows in 30 days, 503
+// of them in bursts of five or more in about a minute). They are now 'metaads',
+// and only a browser opening the page for a person is a 'visit': it sends
+// Sec-Fetch-Mode: navigate, and no prefetch header. Anything else (Meta's link
+// checks, prefetches, scripts) is a 'read'. AD_VISITS=off in wrangler.toml
+// puts the old counting back.
+const MACHINES = /bot\b|crawl|spider|facebookexternalhit|facebookcatalog|meta-external|headless|curl|python|okhttp/i;
+const byPerson = (userAgent, mode, purpose) => mode === 'navigate'
+  && !/prefetch|preview|prerender/i.test(purpose || '') && !MACHINES.test(userAgent || '');
+
 /** { kind, source, path } when this page request came from an AI tool, else null. */
-export function aiHit(method, url, referer, userAgent) {
+export function aiHit(method, url, referer, userAgent, { mode = null, purpose = null, adVisits = true } = {}) {
   if (method !== 'GET') return null;
   // Pages only: nothing with a file extension, and not the app's plumbing.
   if (/\.[a-z0-9]{2,5}$/i.test(url.pathname) || /^\/(api|webhooks|healthz|auth|push)(\/|$)/.test(url.pathname)) return null;
@@ -61,6 +72,7 @@ export function aiHit(method, url, referer, userAgent) {
   // ChatGPT and others tag their links, which survives a stripped referrer.
   if (!source) {
     const tag = (url.searchParams.get('utm_source') || '').toLowerCase().replace(/^www\./, '');
+    if (adVisits && tag === 'meta') return { kind: byPerson(userAgent, mode, purpose) ? 'visit' : 'read', source: 'metaads', path };
     if (tag) source = siteOf(tag) || siteOf(`${tag}.com`) || siteOf(`${tag}.ai`);
   }
   return source ? { kind: 'visit', source, path } : null;
@@ -99,7 +111,11 @@ export default {
     const res = await fetch(target, init);
     try {
       if (env?.SUPABASE_URL && env?.SUPABASE_KEY && res.status === 200 && (res.headers.get('content-type') || '').includes('text/html')) {
-        const hit = aiHit(request.method, url, request.headers.get('referer'), request.headers.get('user-agent'));
+        const hit = aiHit(request.method, url, request.headers.get('referer'), request.headers.get('user-agent'), {
+          mode: request.headers.get('sec-fetch-mode'),
+          purpose: request.headers.get('sec-purpose') || request.headers.get('purpose') || request.headers.get('x-purpose'),
+          adVisits: env.AD_VISITS !== 'off',
+        });
         if (hit) ctx.waitUntil(recordAi(env, hit));
       }
     } catch { /* counting never breaks a page */ }
