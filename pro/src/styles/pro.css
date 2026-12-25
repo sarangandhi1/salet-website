@@ -3,3 +3,7 @@
 @import "../../../src/styles/reports.css";
 @source "../../../src/components";
 @source "../";
+
+/* The refund terms under the trust strip, in the words of salet.uk/terms. */
+.reports-page .rp-trust-terms { margin: 0; padding-bottom: 1.5rem; font-size: 0.82rem; line-height: 1.5; color: var(--rp-slate); }
+.reports-page .rp-trust-terms a { color: inherit; text-decoration: underline; }
