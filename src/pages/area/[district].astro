@@ -8,11 +8,14 @@ import {
   areaName,
   asOfLong,
   asOfShort,
+  callDot,
+  callLabel,
   compareDistricts,
   gbp,
   gbpShort,
   prices,
   slug,
+  spikeGuard,
   type District,
 } from '../../lib/areas';
 
@@ -24,16 +27,26 @@ const { d } = Astro.props as { d: District };
 const town = areaName(d.area);
 const areaLabel = town === d.area ? d.area : `${d.area} (${town})`;
 const busier = d.call === 'busier';
-const total = d.sectors.length;
+// Sectors with a clear reading. Each of the others carries its own reason.
+const clear = d.sectors.filter((s) => s.call);
+const total = clear.length;
+const unclear = d.sectors.length - total;
 
-const answer = busier
+const answer = !d.call
+  ? `We cannot say this month. Too few postcode sectors in ${d.district} have a clear reading. The reasons are below.`
+  : busier
   ? `Yes: more homes are coming to market here than in most of ${areaLabel}.`
   : `No: ${d.district} is quieter than most of ${areaLabel}, with fewer homes coming to market.`;
 
-const sectorLine =
-  total === 1
-    ? `${d.district} has one postcode sector, and it is ${d.sectors[0].call} than most of ${d.area}.`
-    : `${d.busier_sectors} of its ${total} postcode sectors ${d.busier_sectors === 1 ? 'is' : 'are'} busier than most of ${d.area}.`;
+const unclearLine = unclear
+  ? `${unclear === 1 ? '1 sector has' : `${unclear} sectors have`} no clear reading.`
+  : '';
+const sectorLine = !d.call
+  ? unclearLine
+  : (d.sectors.length === 1
+      ? `${d.district} has one postcode sector, and it is ${d.sectors[0].call} than most of ${d.area}.`
+      : `${d.busier_sectors} of its ${total} postcode sectors${unclear ? ' with a clear reading' : ''} ${d.busier_sectors === 1 ? 'is' : 'are'} busier than most of ${d.area}.`) +
+    (unclearLine ? ` ${unclearLine}` : '');
 
 const sectors = [...d.sectors].sort((a, b) => a.sector.localeCompare(b.sector, 'en', { numeric: true }));
 const neighbours = allDistricts
@@ -141,6 +154,8 @@ const title = p
   : `${d.district} housing market ${asOfShort}: busier or quieter? | Salet`;
 const description = p
   ? `${d.district} ${town}: homes sold for a typical ${gbp(p.median)} in the 12 months to ${periodEnd}${changeLine}. ${since2020Short} Prices by property type, and whether more homes are coming to market. Updated monthly.`.replace('.  ', '. ')
+  : !d.call
+    ? `${d.district} ${town}: no clear reading this month on whether more homes are coming to market, and why. Area check, updated ${asOfLong}.`
   : busier
     ? `${d.district} ${town}: more homes coming to market than most of ${d.area}. ${d.busier_sectors} of ${total} postcode sectors busier. Area check, updated ${asOfLong}.`
     : `${d.district} ${town}: quieter than most of ${d.area}, fewer homes coming to market. ${d.busier_sectors} of ${total} postcode sectors busier. Area check, updated ${asOfLong}.`;
@@ -158,7 +173,7 @@ const SAMPLE_URL = 'https://salet.uk/sample/intelligence';
     )}
     <p class="reveal reveal-d2 mt-7 max-w-2xl text-xl leading-relaxed text-ivory">
       <span class:list={['mr-2 inline-block px-2.5 py-0.5 text-sm font-medium uppercase tracking-wider', busier ? 'bg-green-2 text-ivory' : 'bg-ivory/15 text-ivory']}>
-        {busier ? 'Busier' : 'Quieter'}
+        {callLabel(d.call)}
       </span>
       {answer}
     </p>
@@ -245,20 +260,24 @@ const SAMPLE_URL = 'https://salet.uk/sample/intelligence';
                         s.call === 'busier' ? 'bg-green-2 text-ivory' : 'bg-ink/10 text-ink',
                       ]}
                     >
-                      {s.call === 'busier' ? 'Busier' : 'Quieter'}
+                      {callLabel(s.call)}
                     </span>
                   </td>
                   <td class="mt-2 block leading-relaxed text-slate sm:table-cell sm:py-4 sm:pr-4 sm:align-top">{s.sentence}</td>
                   <td class="mt-2 block sm:table-cell sm:whitespace-nowrap sm:py-4 sm:align-top">
-                    <span class="inline-flex items-center gap-1.5 text-stone" title={`${strengthLabel[s.strength]}`}>
-                      {[1, 2, 3].map((n) => (
-                        <span
-                          class:list={['inline-block h-2 w-2 rounded-full', n <= strengthDots[s.strength] ? 'bg-green-2' : 'bg-line']}
-                          aria-hidden="true"
-                        />
-                      ))}
-                      <span class="ml-1 text-xs">{strengthLabel[s.strength]}</span>
-                    </span>
+                    {s.strength ? (
+                      <span class="inline-flex items-center gap-1.5 text-stone" title={strengthLabel[s.strength]}>
+                        {[1, 2, 3].map((n) => (
+                          <span
+                            class:list={['inline-block h-2 w-2 rounded-full', n <= strengthDots[s.strength!] ? 'bg-green-2' : 'bg-line']}
+                            aria-hidden="true"
+                          />
+                        ))}
+                        <span class="ml-1 text-xs">{strengthLabel[s.strength]}</span>
+                      </span>
+                    ) : (
+                      <span class="text-xs text-stone">Not ranked</span>
+                    )}
                   </td>
                 </tr>
               ))
@@ -274,6 +293,13 @@ const SAMPLE_URL = 'https://salet.uk/sample/intelligence';
             in the months that follow. We count them every month for every postcode sector in
             England and rank each sector against the rest of its postcode area.
           </p>
+          {spikeGuard && (
+            <p class="mt-2">
+              Some months hold far more certificates than usual, when a landlord, a council or a builder
+              lodges many at once. New homes need one too. Where either could mislead, or a sector is
+              too close to the middle to call, we give no reading and say why.
+            </p>
+          )}
         </div>
       </div>
 
@@ -325,6 +351,7 @@ const SAMPLE_URL = 'https://salet.uk/sample/intelligence';
           <p class="mt-3 text-sm text-stone">
             <span class="mr-1 inline-block h-2 w-2 rounded-full bg-green-2" aria-hidden="true" /> busier than most of {d.area}
             <span class="ml-4 mr-1 inline-block h-2 w-2 rounded-full bg-mist" aria-hidden="true" /> quieter
+            {spikeGuard && <><span class="ml-4 mr-1 inline-block h-2 w-2 rounded-full border border-stone" aria-hidden="true" /> no clear reading</>}
           </p>
           <ul class="mt-6 flex flex-wrap gap-2">
             {neighbours.map((n) => (
@@ -334,11 +361,11 @@ const SAMPLE_URL = 'https://salet.uk/sample/intelligence';
                   class="inline-flex items-center gap-2 border border-line bg-ivory px-3 py-2 text-sm transition-colors hover:border-green-2 hover:text-green-2"
                 >
                   <span
-                    class:list={['inline-block h-2 w-2 rounded-full', n.call === 'busier' ? 'bg-green-2' : 'bg-mist']}
+                    class:list={['inline-block h-2 w-2 rounded-full', callDot(n.call)]}
                     aria-hidden="true"
                   />
                   {n.district}
-                  <span class="sr-only">{n.call}</span>
+                  <span class="sr-only">{callLabel(n.call).toLowerCase()}</span>
                 </a>
               </li>
             ))}
