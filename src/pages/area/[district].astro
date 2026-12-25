@@ -27,14 +27,13 @@ const { d } = Astro.props as { d: District };
 const town = areaName(d.area);
 const areaLabel = town === d.area ? d.area : `${d.area} (${town})`;
 const busier = d.call === 'busier';
-// Sectors with a clear reading. The rest had one month with a one-off batch of
-// certificates, which makes a comparison with last year misleading.
+// Sectors with a clear reading. Each of the others carries its own reason.
 const clear = d.sectors.filter((s) => s.call);
 const total = clear.length;
 const unclear = d.sectors.length - total;
 
 const answer = !d.call
-  ? `We cannot say this month. One month held an unusually large batch of energy certificates in ${d.district}, so a comparison with last year would mislead.`
+  ? `We cannot say this month. Too few postcode sectors in ${d.district} have a clear reading. The reasons are below.`
   : busier
   ? `Yes: more homes are coming to market here than in most of ${areaLabel}.`
   : `No: ${d.district} is quieter than most of ${areaLabel}, with fewer homes coming to market.`;
@@ -296,8 +295,9 @@ const SAMPLE_URL = 'https://salet.uk/sample/intelligence';
           </p>
           {spikeGuard && (
             <p class="mt-2">
-              Sometimes a council or a large landlord lodges a year of certificates in one month.
-              Where that happens we leave the sector out and say so.
+              Some months hold far more certificates than usual, when a landlord, a council or a builder
+              lodges many at once. New homes need one too. Where either could mislead, or a sector is
+              too close to the middle to call, we give no reading and say why.
             </p>
           )}
         </div>

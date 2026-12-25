@@ -7,8 +7,9 @@ import checked from '../data/area_activity_checked.json';
 
 export interface Sector {
   sector: string;
-  /** Null, with the call and the rest, where one month held a one-off batch of
-      certificates: the sentence then says why there is no reading. */
+  /** Null, with the call and the rest, where there is no clear reading: an
+      unusual month, mostly new homes, or too close to call. The sentence then
+      says which. */
   score: number | null;
   change_pct: number | null;
   call: 'busier' | 'quieter' | null;
@@ -26,8 +27,8 @@ export interface District {
 }
 
 // AREA_SPIKE_GUARD=off at build time puts the figures back as they were first
-// published. On, a sector whose year-on-year movement rests on one month's
-// batch of certificates has no call, and the rest are ranked without it.
+// published. On, a sector whose year-on-year movement rests on an unusual
+// month, on new homes or on which neighbours are counted has no call.
 // Both files come from one DealForge export, so they must be the same month.
 export const spikeGuard = process.env.AREA_SPIKE_GUARD !== 'off';
 if (spikeGuard && checked.as_of !== asPublished.as_of) {

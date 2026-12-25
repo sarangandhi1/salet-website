@@ -1,6 +1,6 @@
 /**
- * The area pages never show a movement caused by one month's batch of
- * certificates. Builds the site twice, guard on and off, and reads the pages.
+ * The area pages never show a movement that rests on an unusual month, on new
+ * homes or on which neighbours are counted. Builds the site twice, guard on and off, and reads the pages.
  *
  *   node --test tests/area-spikes.test.mjs
  */
@@ -36,7 +36,7 @@ test('the checked file covers the same month, districts and sectors', () => {
   assert.equal(count(checked), count(old));
 });
 
-test('every sector with a batch, in every area, shows no movement on its page', () => {
+test('every sector without a clear reading, in every area, shows no movement on its page', () => {
   let seen = 0;
   for (const d of Object.values(checked.districts)) {
     const bad = d.sectors.filter((s) => !s.call);
@@ -45,22 +45,22 @@ test('every sector with a batch, in every area, shows no movement on its page', 
     for (const s of bad) {
       // The whole row: name, badge, reason, "Not ranked". No percentage in it.
       assert.ok(page.includes(`${s.sector} No clear reading ${s.sentence} Not ranked`), `${s.sector} row`);
-      assert.doesNotMatch(s.sentence, /%|busier|quieter/i);
+      assert.doesNotMatch(s.sentence, /%|busier|quieter|coming to market/i);
       seen += 1;
     }
   }
-  assert.ok(seen > 1000, `${seen} sectors checked`);
+  assert.ok(seen > 1600, `${seen} sectors checked`);
 });
 
 test('CV6 no longer says quieter, and says why', () => {
   const page = text('on', 'CV6');
   assert.match(page, /No clear reading/);
-  assert.match(page, /We cannot say this month/);
+  assert.match(page, /We cannot say this month\. Too few postcode sectors in CV6 have a clear reading\. The reasons are below\./);
   assert.doesNotMatch(page, /58% down/);
   assert.doesNotMatch(page, /CV6 is quieter/);
 });
 
-test('a district with no batch keeps its page wording', () => {
+test('a district where every sector is clear keeps its page wording', () => {
   const d = Object.values(checked.districts).find((x) => x.call && x.sectors.length > 3 && x.sectors.every((s) => s.call));
   const page = text('on', d.district);
   assert.match(page, new RegExp(`of its ${d.sectors.length} postcode sectors (is|are) busier`));
@@ -83,4 +83,9 @@ test('no page prints null, undefined or NaN', () => {
   for (const d of Object.keys(checked.districts)) {
     assert.doesNotMatch(text('on', d), /\b(null|undefined|NaN)\b/, d);
   }
+});
+
+test('the method note names new homes as well as landlords, and claims no more than we know', () => {
+  assert.match(text('on', 'CV6'), /Some months hold far more certificates than usual, when a landlord, a council or a builder lodges many at once\./);
+  assert.match(text('on', 'BD4'), /in June, July and August 2025/);
 });
