@@ -40,8 +40,11 @@
   /* Its own styles, so the same file serves salet.uk, which has no app.css. */
   var CSS = '.consent-bar{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;padding:.75rem 1rem;background:#0f2244;color:#f4f8fc;border-top:1px solid #1d3357;font:15px/1.45 Inter,system-ui,sans-serif}'
     + '.consent-bar p{margin:0;flex:1 1 18rem}.consent-bar a{color:#aecbea}'
-    + '.consent-bar button{font:inherit;font-weight:600;border-radius:8px;padding:.5rem 1rem;cursor:pointer;border:1px solid #aecbea;background:#aecbea;color:#08152c}'
-    + '.consent-bar button.ghost{background:transparent;color:#f4f8fc;border-color:#86b0dc}';
+    /* Yes and no are the same button: refusing is as easy as accepting. */
+    + '.consent-bar div{display:flex;gap:.6rem;flex:0 1 20rem}.consent-bar button{font:inherit;font-weight:600;flex:1 1 0;min-height:44px;border-radius:8px;padding:.5rem .75rem;cursor:pointer;border:1px solid #aecbea;background:#aecbea;color:#08152c}'
+    /* On a phone's order form the bar sat on the Continue button, so there it
+       follows the form instead of covering it. Nothing loads until it is answered. */
+    + '@media (max-width:640px){body.slim main .consent-bar{position:static;margin:1.25rem 0;border-radius:8px}body.slim main .consent-bar p{flex-basis:100%}body.slim main .consent-bar div{flex:1 1 100%}}';
 
   function ask() {
     var style = document.createElement('style');
@@ -52,7 +55,7 @@
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Cookies');
     bar.innerHTML = '<p>Can we use an advertising cookie to see which of our ads brought you here? Nothing else changes either way. <a href="https://salet.uk/privacy#cookies">Privacy</a></p>'
-      + '<div><button type="button" data-a="yes">Allow</button> <button type="button" class="ghost" data-a="no">No thanks</button></div>';
+      + '<div><button type="button" data-a="yes">Allow</button> <button type="button" data-a="no">No thanks</button></div>';
     bar.addEventListener('click', function (ev) {
       var a = ev.target && ev.target.getAttribute('data-a');
       if (!a) return;
@@ -60,7 +63,9 @@
       bar.remove();
       if (a === 'yes') load();
     });
-    document.body.appendChild(bar);
+    var form = document.querySelector('body.slim main form.form');
+    if (form) form.parentNode.insertBefore(bar, form.nextSibling);
+    else document.body.appendChild(bar);
   }
 
   /* For pages that finish a step without a reload (the salet.uk brief form). */
