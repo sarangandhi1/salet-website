@@ -1,4 +1,5 @@
-import data from '../data/area_activity.json';
+import asPublished from '../data/area_activity.json';
+import checked from '../data/area_activity_checked.json';
 
 // Monthly export from DealForge's Demand Engine: EPC lodgements per postcode
 // sector, ranked within their postcode area. An activity call only. Nothing
@@ -6,23 +7,36 @@ import data from '../data/area_activity.json';
 
 export interface Sector {
   sector: string;
-  score: number;
-  change_pct: number;
-  call: 'busier' | 'quieter';
-  strength: 'strong' | 'moderate' | 'weak';
+  /** Null, with the call and the rest, where one month held a one-off batch of
+      certificates: the sentence then says why there is no reading. */
+  score: number | null;
+  change_pct: number | null;
+  call: 'busier' | 'quieter' | null;
+  strength: 'strong' | 'moderate' | 'weak' | null;
   sentence: string;
 }
 
 export interface District {
   district: string;
   area: string;
-  score: number;
-  call: 'busier' | 'quieter';
+  score: number | null;
+  call: 'busier' | 'quieter' | null;
   busier_sectors: number;
   sectors: Sector[];
 }
 
-export const activity = data as {
+// AREA_SPIKE_GUARD=off at build time puts the figures back as they were first
+// published. On, a sector whose year-on-year movement rests on one month's
+// batch of certificates has no call, and the rest are ranked without it.
+// Both files come from one DealForge export, so they must be the same month.
+export const spikeGuard = process.env.AREA_SPIKE_GUARD !== 'off';
+if (spikeGuard && checked.as_of !== asPublished.as_of) {
+  throw new Error(
+    `area_activity_checked.json is for ${checked.as_of}, area_activity.json for ${asPublished.as_of}. Run the DealForge export again: it writes both.`
+  );
+}
+
+export const activity = (spikeGuard ? checked : asPublished) as {
   as_of: string;
   built: string;
   source: string;
@@ -89,6 +103,12 @@ export function districtsByArea() {
   }
   return [...groups.entries()].sort(([a], [b]) => a.localeCompare(b));
 }
+
+/** Busier, Quieter or No clear reading, and the dot beside a district's name. */
+export const callLabel = (call: District['call']) =>
+  call === 'busier' ? 'Busier' : call === 'quieter' ? 'Quieter' : 'No clear reading';
+export const callDot = (call: District['call']) =>
+  call === 'busier' ? 'bg-green-2' : call === 'quieter' ? 'bg-mist' : 'border border-stone';
 
 export const slug = (district: string) => district.toLowerCase();
 
