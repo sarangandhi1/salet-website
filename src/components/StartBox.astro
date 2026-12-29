@@ -7,8 +7,9 @@
 interface Props {
   button?: string;
   note?: string;
+  asking?: boolean;
 }
-const { button = 'Check this home', note = 'Basic report £9 or full report £19.' } = Astro.props;
+const { button = 'Check this home', note = 'Basic report £9 or full report £19.', asking = false } = Astro.props;
 ---
 <form class="sb" method="get" action="https://salet.uk/intelligence" data-start-box>
   <div class="sb-row">
@@ -20,6 +21,12 @@ const { button = 'Check this home', note = 'Basic report £9 or full report £19
       <span>House number or name</span>
       <input name="address" maxlength="80" placeholder="12" />
     </label>
+    {asking && (
+      <label class="sb-field sb-ask">
+        <span>Asking price (optional)</span>
+        <input name="asking" inputmode="numeric" maxlength="12" placeholder="£325,000" />
+      </label>
+    )}
     <button type="submit">{button}</button>
   </div>
   <p class="sb-note">{note}</p>
